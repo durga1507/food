@@ -2,74 +2,81 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}  
-
-body {
-    background: pink;
 }
 
+body {
+    font-family: Georgia, serif;
+    background: #f4b5d1;
+}
 
 .navbar {
-     position: sticky;
-    top: 0;
-    z-index: 1000;
     background: white;
-    padding: 20px 50px;
+    padding: 22px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 10px beige;
-    
 }
 
 .navbar h2 {
-    color: orangered;
+    color: brown;
+    font-size: 28px;
 }
 
 .navbar ul {
     display: flex;
     list-style: none;
-    gap: 30px;
+    gap: 35px;
 }
 
 .navbar a {
     text-decoration: none;
     color: black;
     font-weight: bold;
+    font-size: 18px;
 }
 
 .navbar a:hover,
 .navbar a.active {
-    color: orange;
+    color: orangered;
 }
 
+/* Menu Section */
 .menu {
     text-align: center;
-    padding: 40px 30px;
+    padding: 50px 30px;
 }
 
 .menu h1 {
-    color: black;
-    font-size: 35px;
+    color: #21051d;
+    font-size: 40px;
+    margin-bottom: 15px;
 }
 
-.menu p {
-    color:ghostwhite;
-    margin-top: 10px;
+.subtitle {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 45px;
 }
 
+/* Food Container */
 .food-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    margin-top: 35px;
+    gap: 35px;
+    max-width: 1100px;
+    margin: auto;
 }
 
+/* Food Card */
 .food-card {
     background: white;
-    padding: 15px;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px beige;
+    border-radius: 25px;
+    padding: 25px 20px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
     transition: 0.3s;
 }
 
@@ -78,89 +85,148 @@ body {
 }
 
 .food-card img {
-    width: 50%;
-    height: 150px;
-    
-   
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 15px;
 }
 
-.food-card h3 {
+.food-card h2 {
+    color: #777;
+    font-size: 22px;
     margin-top: 15px;
-    color: gray;
 }
 
-.food-card h4 {
-    color: orangered;
-    margin: 12px;
-    font-size: 20px;
+.price {
+    color: #c94c32;
+    font-size: 23px;
+    font-weight: bold;
+    margin-top: auto;
+    padding-top: 15px;
 }
 
-.food-card a {
+.order-btn {
     display: inline-block;
     background: orangered;
     color: white;
     text-decoration: none;
-    padding: 10px 25px;
-    border-radius: 20px;
-    margin: 10px;
+    padding: 11px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: 0.3s;
 }
 
-.food-card a:hover {
-    background: orangered;
+.order-btn:hover {
+    background: #b8320b;
 }
 
 footer {
-    text-align: center;
-    padding: 35px;
     background: black;
     color: white;
-    line-height: 2.2;
+    text-align: center;
+    padding: 30px 10px;
+    line-height: 2;
 }
 
 footer h2 {
-    color: orangered;
+    color: orange;
 }
 
-.footer-links {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    margin: 10px 0;
-}
+/* Tablet Media Query */
+@media (max-width: 768px) {
 
-.footer-links a {
-    color: white;
-    text-decoration: none;
-}
-
-
-
-@media (max-width: 700px) {
     .navbar {
-        padding: 15px;
-        flex-direction: column;
-        gap: 15px;
+        padding: 18px 20px;
+    }
+
+    .navbar h2 {
+        font-size: 22px;
     }
 
     .navbar ul {
         gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
     }
 
-    
+    .navbar a {
+        font-size: 15px;
+    }
 
-    
+    .menu {
+        padding: 35px 20px;
+    }
+
+    .menu h1 {
+        font-size: 30px;
+    }
+
+    .food-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .food-card {
+        min-height: 340px;
+    }
 }
 
-@media screen and (max-width: 768px) {
+/* Mobile Media Query */
+@media (max-width: 480px) {
 
-    .menu-container {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 10px;
+    }
+
+    .navbar ul {
+        gap: 18px;
+    }
+
+    .navbar a {
+        font-size: 14px;
+    }
+
+    .menu {
+        padding: 30px 15px;
+    }
+
+    .menu h1 {
+        font-size: 25px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .food-container {
         grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
     }
 
-    .sidebar {
-        width: 100%;
+    .food-card {
+        min-height: 200px;
+        padding: 12px 8px;
+        border-radius: 15px;
     }
 
+    .food-card img {
+        height: 100px;
+    }
+
+    .food-card h2 {
+        font-size: 15px;
+    }
+
+    .price {
+        font-size: 18px;
+    }
+
+    .order-btn {
+        font-size: 13px;
+        padding: 9px 13px;
+        margin-top: 10px;
+    }
 }
